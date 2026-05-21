@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picas y Fijas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>🎯 Picas y Fijas</h1>
+        <p class="subtitulo">Adivina el número secreto de 4 dígitos</p>
+    </header>
+
+    <div class="card reglas">
+        <h2>📋 ¿Cómo jugar?</h2>
+        <ul>
+            <li>El sistema genera un número secreto de <strong>4 dígitos sin repetir</strong>.</li>
+            <li><strong>Fija 🔵</strong>: dígito correcto en la posición correcta.</li>
+            <li><strong>Pica 🟡</strong>: dígito correcto pero en posición incorrecta.</li>
+            <li>Tienes <strong>10 intentos</strong> para adivinarlo.</li>
+        </ul>
+        <p class="ejemplo"><em>Ejemplo: secreto <strong>1234</strong>, intento <strong>1357</strong> → 1 Fija (1), 1 Pica (3)</em></p>
+    </div>
+
+    <div class="card">
+        <h2>🎮 Nueva Partida</h2>
+        <div th:if="${error}" class="alerta alerta-error" th:text="${error}"></div>
+        <form action="/nueva-partida" method="post">
+            <div class="campo">
+                <label for="nombre">Tu nombre:</label>
+                <input type="text" id="nombre" name="nombreJugador"
+                       placeholder="Ej: Juan" maxlength="50" required autofocus>
+            </div>
+            <button type="submit" class="btn btn-primario">¡Jugar!</button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${!#lists.isEmpty(mejoresPuntajes)}">
+        <h2>🏆 Top 10 - Mejores Jugadores</h2>
+        <table class="tabla">
+            <thead>
+                <tr><th>#</th><th>Jugador</th><th>Intentos</th><th>Fecha</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p, stat : ${mejoresPuntajes}">
+                    <td th:text="${stat.index + 1}"></td>
+                    <td th:text="${p.nombreJugador}"></td>
+                    <td th:text="${p.intentosUsados}"></td>
+                    <td th:text="${#temporals.format(p.fechaFin, 'dd/MM/yyyy')}"></td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="/ranking" class="btn btn-secundario">Ver historial completo</a>
+    </div>
+</div>
+</body>
+</html>

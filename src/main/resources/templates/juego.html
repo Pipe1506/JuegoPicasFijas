@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugando - Picas y Fijas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>🎯 Picas y Fijas</h1>
+        <p class="subtitulo">Jugador: <strong th:text="${partida.nombreJugador}"></strong></p>
+    </header>
+
+    <!-- Mensajes de fin de partida -->
+    <div th:if="${mensaje}" class="alerta"
+         th:classappend="${tipoMensaje == 'exito'} ? 'alerta-exito' : 'alerta-error'"
+         th:text="${mensaje}">
+    </div>
+
+    <!-- Intentos restantes -->
+    <div class="barra-info">
+        <span>Intentos: <strong th:text="${partida.intentosUsados}"></strong> / <strong th:text="${partida.intentosMaximos}"></strong></span>
+        <div class="barra-progreso">
+            <div class="barra-relleno"
+                 th:style="'width:' + ${(partida.intentosUsados * 100 / partida.intentosMaximos)} + '%'"></div>
+        </div>
+        <span th:text="${partida.intentosMaximos - partida.intentosUsados} + ' restantes'"></span>
+    </div>
+
+    <!-- Formulario de intento (solo si la partida sigue activa) -->
+    <div class="card" th:if="${!partida.terminada}">
+        <h2>💡 Tu intento</h2>
+        <div th:if="${errorIntento}" class="alerta alerta-error" th:text="${errorIntento}"></div>
+        <form th:action="@{/juego/{id}/intentar(id=${partida.id})}" method="post">
+            <div class="campo campo-intento">
+                <input type="text" name="numero" id="numero"
+                       placeholder="1234" maxlength="4" pattern="\d{4}"
+                       inputmode="numeric" required autofocus
+                       class="input-grande">
+                <button type="submit" class="btn btn-primario">Intentar 🎯</button>
+            </div>
+            <small class="ayuda">4 dígitos, sin repetir. Ej: 3847</small>
+        </form>
+    </div>
+
+    <!-- Botones post-partida -->
+    <div class="card acciones" th:if="${partida.terminada}">
+        <a href="/" class="btn btn-primario">🔄 Nueva Partida</a>
+        <a href="/ranking" class="btn btn-secundario">🏆 Ver Ranking</a>
+    </div>
+
+    <!-- Historial de intentos -->
+    <div class="card" th:if="${!#lists.isEmpty(partida.intentos)}">
+        <h2>📜 Historial de intentos</h2>
+        <table class="tabla tabla-intentos">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Número</th>
+                    <th>🔵 Fijas</th>
+                    <th>🟡 Picas</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="intento : ${partida.intentos}"
+                    th:classappend="${intento.fijas == 4} ? 'fila-ganadora' : ''">
+                    <td th:text="${intento.numeroIntento}"></td>
+                    <td class="numero-intento" th:text="${intento.numeroIngresado}"></td>
+                    <td>
+                        <span class="badge badge-fija" th:text="${intento.fijas}"></span>
+                    </td>
+                    <td>
+                        <span class="badge badge-pica" th:text="${intento.picas}"></span>
+                    </td>
+                    <td>
+                        <span th:if="${intento.fijas == 4}" class="estado ganado">¡Ganaste! 🎉</span>
+                        <span th:if="${intento.fijas != 4 and intento.picas == 0 and intento.fijas == 0}"
+                              class="estado frio">Frío ❄️</span>
+                        <span th:if="${intento.fijas != 4 and (intento.picas > 0 or intento.fijas > 0) and intento.fijas != 4}"
+                              class="estado tibio">Tibio 🔥</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Auto-focus y validación en el input
+    const input = document.getElementById('numero');
+    if (input) {
+        input.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 4);
+        });
+    }
+</script>
+</body>
+</html>

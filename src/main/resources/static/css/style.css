@@ -1,0 +1,202 @@
+/* ── Variables ─────────────────────────────────────────────────── */
+:root {
+    --azul: #2563eb;
+    --azul-oscuro: #1d4ed8;
+    --verde: #16a34a;
+    --rojo: #dc2626;
+    --amarillo: #d97706;
+    --gris-claro: #f1f5f9;
+    --gris-borde: #e2e8f0;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --blanco: #ffffff;
+    --sombra: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ── Reset y base ───────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+    min-height: 100vh;
+    color: var(--texto);
+    padding: 1rem;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.header {
+    text-align: center;
+    padding: 1.5rem 0 0.5rem;
+}
+.header h1 { font-size: 2.2rem; color: var(--azul); letter-spacing: -0.5px; }
+.subtitulo  { color: var(--texto-suave); margin-top: 0.25rem; font-size: 1rem; }
+
+/* ── Cards ──────────────────────────────────────────────────────── */
+.card {
+    background: var(--blanco);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--gris-borde);
+}
+.card h2 { font-size: 1.15rem; margin-bottom: 1rem; color: var(--texto); }
+
+/* ── Reglas ─────────────────────────────────────────────────────── */
+.reglas ul  { padding-left: 1.2rem; line-height: 2; }
+.reglas li  { margin-bottom: 0.2rem; }
+.ejemplo    { margin-top: 0.75rem; color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ── Formulario ─────────────────────────────────────────────────── */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+.campo label { font-weight: 600; font-size: 0.9rem; }
+.campo input, input[type="text"] {
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--gris-borde);
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+}
+.campo input:focus { border-color: var(--azul); }
+
+.campo-intento {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+}
+.input-grande {
+    font-size: 1.6rem !important;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    text-align: center;
+    width: 10rem;
+    padding: 0.75rem !important;
+}
+.ayuda { color: var(--texto-suave); font-size: 0.82rem; }
+
+/* ── Botones ─────────────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.5rem;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primario  { background: var(--azul); color: var(--blanco); }
+.btn-primario:hover  { background: var(--azul-oscuro); }
+.btn-secundario { background: var(--gris-claro); color: var(--texto); border: 1px solid var(--gris-borde); }
+.btn-secundario:hover { background: #e2e8f0; }
+
+.acciones { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ── Alertas ─────────────────────────────────────────────────────── */
+.alerta {
+    padding: 0.85rem 1.2rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.alerta-error  { background: #fee2e2; color: var(--rojo);  border: 1px solid #fca5a5; }
+.alerta-exito  { background: #dcfce7; color: var(--verde); border: 1px solid #86efac; }
+
+/* ── Barra de progreso ───────────────────────────────────────────── */
+.barra-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--blanco);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.8rem;
+    box-shadow: var(--sombra);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.barra-progreso {
+    flex: 1;
+    background: var(--gris-claro);
+    border-radius: 99px;
+    height: 10px;
+    overflow: hidden;
+}
+.barra-relleno {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde), var(--amarillo), var(--rojo));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+/* ── Tabla ───────────────────────────────────────────────────────── */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+.tabla th {
+    background: var(--gris-claro);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--gris-borde);
+}
+.tabla td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--gris-borde);
+}
+.tabla tr:last-child td { border-bottom: none; }
+.tabla tr:hover td { background: var(--gris-claro); }
+.fila-ganadora td { background: #dcfce7 !important; font-weight: 700; }
+
+.numero-intento { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.3rem; font-family: monospace; }
+
+/* ── Badges ──────────────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    width: 2rem; height: 2rem;
+    border-radius: 50%;
+    line-height: 2rem;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+}
+.badge-fija { background: #dbeafe; color: var(--azul); }
+.badge-pica { background: #fef9c3; color: var(--amarillo); }
+
+/* ── Estados ─────────────────────────────────────────────────────── */
+.estado { font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 99px; }
+.ganado  { background: #dcfce7; color: var(--verde); }
+.perdido { background: #fee2e2; color: var(--rojo); }
+.frio    { background: #e0f2fe; color: #0284c7; }
+.tibio   { background: #fff7ed; color: var(--amarillo); }
+
+/* ── Ranking medallas ────────────────────────────────────────────── */
+.oro td    { background: #fef9c3; font-weight: 700; }
+.plata td  { background: #f1f5f9; }
+.bronce td { background: #fff7ed; }
+
+.vacio { color: var(--texto-suave); text-align: center; padding: 1.5rem 0; font-style: italic; }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .header h1 { font-size: 1.6rem; }
+    .campo-intento { flex-direction: column; align-items: flex-start; }
+    .input-grande { width: 100%; }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking - Picas y Fijas</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>🏆 Ranking</h1>
+        <a href="/" class="btn btn-secundario" style="margin-top:0.5rem">← Volver al inicio</a>
+    </header>
+
+    <div class="card">
+        <h2>🥇 Top 10 - Ganadores</h2>
+        <div th:if="${#lists.isEmpty(mejoresPuntajes)}" class="vacio">Aún no hay partidas ganadas. ¡Sé el primero!</div>
+        <table class="tabla" th:if="${!#lists.isEmpty(mejoresPuntajes)}">
+            <thead>
+                <tr><th>#</th><th>Jugador</th><th>Intentos</th><th>Fecha</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p, stat : ${mejoresPuntajes}"
+                    th:classappend="${stat.index == 0} ? 'oro' : (${stat.index == 1} ? 'plata' : (${stat.index == 2} ? 'bronce' : ''))">
+                    <td>
+                        <span th:if="${stat.index == 0}">🥇</span>
+                        <span th:if="${stat.index == 1}">🥈</span>
+                        <span th:if="${stat.index == 2}">🥉</span>
+                        <span th:if="${stat.index > 2}" th:text="${stat.index + 1}"></span>
+                    </td>
+                    <td th:text="${p.nombreJugador}"></td>
+                    <td th:text="${p.intentosUsados}"></td>
+                    <td th:text="${#temporals.format(p.fechaFin, 'dd/MM/yyyy HH:mm')}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>📋 Partidas Recientes</h2>
+        <div th:if="${#lists.isEmpty(recientes)}" class="vacio">No hay partidas registradas aún.</div>
+        <table class="tabla" th:if="${!#lists.isEmpty(recientes)}">
+            <thead>
+                <tr><th>Jugador</th><th>Intentos</th><th>Resultado</th><th>Fecha</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${recientes}">
+                    <td th:text="${p.nombreJugador}"></td>
+                    <td th:text="${p.intentosUsados} + ' / ' + ${p.intentosMaximos}"></td>
+                    <td>
+                        <span th:if="${p.ganada}" class="estado ganado">Ganó 🎉</span>
+                        <span th:if="${!p.ganada}" class="estado perdido">Perdió 💀</span>
+                    </td>
+                    <td th:text="${#temporals.format(p.fechaFin, 'dd/MM/yyyy HH:mm')}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
